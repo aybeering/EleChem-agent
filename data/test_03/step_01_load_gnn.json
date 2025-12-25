@@ -1,0 +1,21 @@
+{
+  "node_name": "load_gnn",
+  "step": 1,
+  "timestamp": "2025-12-25T13:06:54.283118",
+  "state_before": {
+    "smiles": "CC(F)(F)CC(Cl)c1ccccc1"
+  },
+  "state_after": {
+    "smiles": "CC(F)(F)CC(Cl)c1ccccc1"
+  },
+  "meta": {
+    "gnn_device": "cpu",
+    "gnn_ckpt": "/Users/ayang/agent/predict/young-gnn/final_model/jcesr_5l_seed0_best.pth"
+  },
+  "changes": {
+    "meta": {
+      "gnn_device": "cpu",
+      "gnn_ckpt": "/Users/ayang/agent/predict/young-gnn/final_model/jcesr_5l_seed0_best.pth"
+    }
+  }
+}

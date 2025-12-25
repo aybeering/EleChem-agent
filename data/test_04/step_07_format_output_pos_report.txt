@@ -1,0 +1,472 @@
+请给出一个这个分子能作为电解液分子的分析报告，突出支持点并引用分子特征。SMILES: CC(F)(F)CC(Cl)c1ccccc1
+
+[OrganicChem]
+# OrganicChem 完整分析报告
+
+## 1. 结构解剖（Structure Digest）
+
+### 骨架类型
+```yaml
+skeleton:
+  type: "branched"  # 支链结构
+  main_chain_length: 5  # 最长碳链：C1-C4-C5-C7（苯环作为取代基）
+  branch_count: 2  # 两个支链：CF₃ 和 Cl
+  ring_count: 1  # 一个苯环
+  ring_ids: ["RING_1"]
+  complexity: "moderate"
+```
+
+### 官能团列表
+```yaml
+functional_groups:
+  - fg_id: "FG_1"
+    fg_type: "C-F"
+    fg_category: "halogen"
+    atoms: [1, 2]  # C1-F2
+    center_atom: 1
+    subtype: "trifluoromethyl"
+    priority: 8
+  
+  - fg_id: "FG_2"
+    fg_type: "C-F"
+    fg_category: "halogen"
+    atoms: [1, 3]  # C1-F3
+    center_atom: 1
+    subtype: "trifluoromethyl"
+    priority: 8
+  
+  - fg_id: "FG_3"
+    fg_type: "C-Cl"
+    fg_category: "halogen"
+    atoms: [5, 6]  # C5-Cl6
+    center_atom: 5
+    subtype: "secondary_chloride"
+    priority: 8
+  
+  - fg_id: "FG_4"
+    fg_type: "benzene"
+    fg_category: "unsaturated"
+    atoms: [7, 8, 9, 10, 11, 12]  # 苯环
+    center_atom: 7
+    priority: 9
+```
+
+### 杂原子标签
+```yaml
+heteroatom_labels:
+  - atom_index: 2
+    element: "F"
+    hybridization: "sp3"
+    lone_pairs: 3
+    formal_charge: 0
+    environment: "C-F_bond"
+    reactivity_hint: "inert"
+    notes: "CF₃ 中的氟，强电负性，孤对紧密"
+  
+  - atom_index: 3
+    element: "F"
+    hybridization: "sp3"
+    lone_pairs: 3
+    formal_charge: 0
+    environment: "C-F_bond"
+    reactivity_hint: "inert"
+    notes: "CF₃ 中的氟"
+  
+  - atom_index: 6
+    element: "Cl"
+    hybridization: "sp3"
+    lone_pairs: 3
+    formal_charge: 0
+    environment: "secondary_chloride"
+    reactivity_hint: "electrophilic"
+    notes: "仲氯代烷，Cl 为离去基团"
+```
+
+### 环系信息
+```yaml
+ring_info:
+  - ring_id: "RING_1"
+    size: 6
+    atoms: [7, 8, 9, 10, 11, 12]
+    aromatic: true
+    strain_level: "none"
+    ring_type: "carbocycle"
+    saturation: "aromatic"
+    notes: "苯环，芳香性稳定"
+```
+
+### 共轭网络映射
+```yaml
+conjugation_map:
+  pi_systems:
+    - system_id: "PI_1"
+      atoms: [7, 8, 9, 10, 11, 12]
+      extent: "aromatic"
+      type: "aromatic"
+      electron_count: 6
+      delocalization: "full"
+  
+  cross_conjugated: false
+  total_pi_electrons: 6
+  dominant_system: "PI_1"
+```
+
+**文字解释**：
+该分子为支链结构，包含一个苯环作为末端取代基。主要官能团包括：
+1. **三氟甲基（CF₃）**：连接在 C1 上，包含两个 C-F 键（F2 和 F3），是强吸电子基团。
+2. **仲氯代烷**：C5-Cl6，氯原子连接在仲碳上，可作为离去基团。
+3. **苯环**：芳香六元环，通过 C5-C7 单键连接。
+
+杂原子分析：
+- **氟原子（F2, F3）**：sp³ 杂化，各有 3 对孤对电子，但由于强电负性，孤对电子紧密，反应性低。
+- **氯原子（Cl6）**：sp³ 杂化，3 对孤对电子，作为仲氯代烷的离去基团，具有一定的亲电性。
+
+共轭系统仅存在于苯环中，形成完整的芳香 π 系统（6π 电子）。
+
+---
+
+## 2. 反应敏感位点（Reactive Hotspots）
+
+### 亲核位点
+```yaml
+nucleophilic_sites:
+  - site_id: "NU_1"
+    atom_index: 6  # Cl
+    site_type: "n_lonepair"
+    orbital_type: "n"
+    strength: "weak"
+    element: "Cl"
+    lone_pairs: 3
+    delocalization: "none"
+    confidence: 0.7
+    notes: "氯孤对，但作为离去基团时亲核性弱"
+  
+  - site_id: "NU_2"
+    atom_index: 7  # 苯环连接碳
+    site_type: "pi_system"
+    orbital_type: "pi"
+    strength: "moderate"
+    delocalization: "full"
+    confidence: 0.8
+    notes: "苯环 π 电子，可被强亲电试剂攻击"
+```
+
+### 亲电位点
+```yaml
+electrophilic_sites:
+  - site_id: "E_1"
+    atom_index: 5  # C5（连接 Cl）
+    site_type: "sp3_with_LG"
+    orbital_type: "sigma_star"
+    strength: "moderate"
+    leaving_group: "Cl"
+    partial_charge: "delta+"
+    confidence: 0.85
+    notes: "仲氯代烷，SN1/SN2 竞争底物"
+  
+  - site_id: "E_2"
+    atom_index: 1  # C1（连接 CF₃）
+    site_type: "sp3_with_LG"
+    orbital_type: "sigma_star"
+    strength: "low"
+    leaving_group: "F"  # 潜在
+    partial_charge: "delta+"
+    confidence: 0.6
+    notes: "CF₃ 中的 C-F 键强，不易断裂，但电化学还原可能发生"
+```
+
+### 消除位点
+```yaml
+elimination_sites:
+  - site_id: "EL_1"
+    c_alpha: 5  # α-碳（连接 Cl）
+    c_beta: 4   # β-碳（C4）
+    leaving_group: "Cl"
+    lg_quality: "good"
+    beta_h_count: 2  # C4 上有两个 H（从连接度推断）
+    beta_h_acidity: "moderate"
+    mechanism_preference: "E2"
+    antiperiplanar_available: true
+    product_alkene: "CC(F)(F)C=Cc1ccccc1"
+    zaitsev_vs_hofmann: "Zaitsev"
+    confidence: 0.8
+    notes: "消除 HCl 生成烯烃"
+```
+
+### 其他敏感位点
+```yaml
+ring_opening_sites: []  # 无张力环，无开环倾向
+rearrangement_sites: []  # 无明显重排倾向
+```
+
+**文字解释**：
+**亲核位点**：
+1. **氯孤对（Cl6）**：理论上可作为亲核试剂，但作为离去基团时，其亲核性较弱。
+2. **苯环 π 系统**：苯环的 π 电子可作为亲核位点，但需要强亲电试剂（如硝化、卤化试剂）才能反应。
+
+**亲电位点**：
+1. **C5（仲氯代烷）**：主要亲电中心，Cl 为良好离去基团，可发生 SN1 或 SN2 取代反应。由于是仲碳，两种机理都可能发生。
+2. **C1（CF₃ 中的碳）**：C-F 键强，通常不易断裂，但在电化学还原条件下，σ*(C-F) 可能接受电子，释放 F⁻。
+
+**消除位点**：
+存在一个明显的消除位点：C5（α-碳，连接 Cl）和 C4（β-碳，有 β-H）。在碱性条件下可发生 E2 消除，生成烯烃产物。由于 β-碳为仲碳，消除遵循 Zaitsev 规则，生成更稳定的烯烃。
+
+---
+
+## 3. 官能团簇路由（Functional Cluster Routing）
+
+### 识别的官能团簇
+```yaml
+clusters:
+  - cluster_type: "halogen"
+    functional_groups: ["FG_1", "FG_2", "FG_3"]  # 两个 C-F 和一个 C-Cl
+    priority: 1
+    physchem_modules: ["LUMO_03_sigma_antibond_v1", "ELEC_02_I_sigma_v1"]
+    notes: "卤素簇主导，包含强吸电子的 CF₃ 和反应性的 C-Cl"
+  
+  - cluster_type: "unsaturated"
+    functional_groups: ["FG_4"]  # 苯环
+    priority: 2
+    physchem_modules: ["HOMO_03_pi_system_v1", "LUMO_02_pi_antibond_v1"]
+    notes: "苯环 π 系统，受 CF₃ 吸电子影响可能缺电子"
+```
+
+### 推荐的 PhysChem 分析模块
+```yaml
+suggested_physchem_modules:
+  - module_id: "LUMO_03_sigma_antibond_v1"
+    reason: "C-Cl 和 C-F 的 σ* 反键轨道是主要还原位点"
+    priority: 1
+    target_sites: [5, 1]  # C-Cl 和 C-F 碳
+  
+  - module_id: "ELEC_02_I_sigma_v1"
+    reason: "CF₃ 的强 -I 效应显著影响分子电子分布"
+    priority: 2
+    target_sites: [1, 2, 3]  # CF₃ 部分
+  
+  - module_id: "HOMO_03_pi_system_v1"
+    reason: "苯环 π 系统是主要氧化位点，但受 CF₃ 吸电子影响"
+    priority: 3
+    target_sites: [7, 8, 9, 10, 11, 12]  # 苯环
+  
+  - module_id: "LUMO_02_pi_antibond_v1"
+    reason: "苯环 π* 轨道可能参与还原（若缺电子）"
+    priority: 4
+    target_sites: [7, 8, 9, 10, 11, 12]
+```
+
+### 路由建议摘要
+```yaml
+primary_cluster: "halogen"
+secondary_clusters: ["unsaturated"]
+routing_summary: |
+  该分子以卤素簇为主导特征，包含两个关键部分：
+  1. 三氟甲基（CF₃）：强吸电子基团，通过 -I 效应使分子整体缺电子。
+  2. 仲氯代烷（C-Cl）：反应性位点，σ*(C-Cl) 是易还原的 LUMO。
+  
+  苯环作为次要特征，其电子密度受 CF₃ 吸电子影响而降低。
+  
+  推荐优先分析 σ* 反键轨道（LUMO_03），特别是 C-Cl 键的还原倾向。
+  其次分析 CF₃ 的强诱导效应（ELEC_02）对分子整体极性的影响。
+confidence: 0.9
+```
+
+**文字解释**：
+该分子的官能团可归类为两个簇：
+
+**1. 卤素簇（主要簇）**：
+- 包含 **三氟甲基（CF₃）** 和 **仲氯代烷（C-Cl）**。
+- **CF₃**：强吸电子基团（-I 效应），使连接的碳原子缺电子，影响整个分子的电子分布。
+- **C-Cl**：反应性位点，Cl 为良好离去基团，C-Cl 键的 σ* 反键轨道是易还原的 LUMO。
+
+**2. 不饱和簇（次要簇）**：
+- **苯环**：芳香 π 系统，通常是富电子区域，但受 CF₃ 吸电子影响，其电子密度可能降低。
+
+**PhysChem 分析建议**：
+1. **优先分析 LUMO_03（σ* 反键轨道）**：重点研究 C-Cl 键的还原倾向，预测电化学还原时 Cl⁻ 的释放可能性。
+2. **其次分析 ELEC_02（诱导效应）**：量化 CF₃ 的强 -I 效应对分子极性、反应位点电荷分布的影响。
+3. **可选分析苯环的 π 系统**：评估 CF₃ 吸电子效应对苯环 HOMO/LUMO 能级的影响。
+
+该分子在电化学环境中可能的行为：C-Cl 键优先还原断裂，生成氯离子和自由基中间体；CF₃ 基
+
+[PhysChem]
+好的，作为一名物理化学专家，我将严格遵循 PhysChem 技能库的框架和规则，基于您提供的结构化数据（原子表、键表）和上游 OrganicChem 的分析结果，对分子 `CC(F)(F)CC(Cl)c1ccccc1` 进行系统性的物理化学分析。
+
+我将按照 PhysChem_Router 中定义的 `full_assessment` 流程，依次调用电子效应、氧化倾向、还原倾向、界面位点排序模块，并附加稳定性权衡校验，最终输出结构化结论。
+
+---
+
+### **PhysChem 物理化学分析报告**
+
+**任务类型**: `full_assessment`
+**分子回显**:
+- **SMILES**: `CC(F)(F)CC(Cl)c1ccccc1`
+- **名称**: `Molecule_CC(F)(F)CC(Cl)c1cccc`
+
+---
+
+### **1. 电子效应分析 (ELEC Module)**
+
+**调用模块**: `ELEC_01_effect_flowmap_v1` (联动 `ELEC_02_I_sigma_v1`, `ELEC_03_M_pi_v1`, `ELEC_04_hyperconj_v1`)
+
+**分析**:
+1.  **主导效应**: 强 **-I (诱导效应)**。
+    - **来源**: 三氟甲基 (CF₃, 原子 C1-F2/F3) 是极强的吸电子基团 (-I)。
+    - **路径与衰减**: 其 -I 效应通过 σ 键传递。对直接相连的 C1 影响最强，使其显著缺电子。效应沿 C1-C4-C5 链衰减，但仍能显著影响苄位碳 C5 和苯环 C7。
+2.  **次要效应**:
+    - **超共轭 (ELEC_04)**: 苄位 C5 的 C-H 键（从连接度推断）可与苯环 π* 发生超共轭，提供弱给电子效应，但被 CF₃ 的强 -I 效应压制。
+    - **共振 (ELEC_03)**: 苯环是完整的芳香 π 系统，但通过 sp³ 碳 (C5) 与吸电子链相连，π 共轭网络被切断。苯环自身的电子密度受 CF₃ 的远程 -I 效应影响而降低，成为一个**缺电子芳环**。
+    - **场效应 (ELEC_05)**: CF₃ 和 C-Cl 的强极性键会产生空间电场，可能进一步极化邻近区域，但效应弱于直接的 σ 键传递。
+
+**结论**:
+```yaml
+electronic_effect:
+  effect_summary: “CF₃ 的强 -I 效应主导，使从 C1 到苯环的整条碳链电子密度降低，苯环呈缺电子状态。”
+  channels:
+    I:
+      active: true
+      direction: “-I”
+      strength: “strong”
+      decay: “从 CF₃ 的 C1 开始，经 C4 传递至苄位 C5 和苯环 C7，效应显著但随键数衰减。”
+    M:
+      active: false
+      description: “苯环 π 系统完整，但与侧链无直接 π 共轭。”
+    hyperconj:
+      active: true
+      description: “苄位 C5 存在 σ(C-H) → π*(芳环) 超共轭，但被强 -I 效应主导。”
+    field:
+      active: true
+      description: “CF₃ 和 C-Cl 的偶极产生空间电场，次要效应。”
+  dominant_channel: “I”
+  dominant_sites: [“C1 (CF₃碳)”, “C5 (苄位氯代碳)”, “苯环 (整体缺电子)”]
+  confidence: “high”
+```
+
+---
+
+### **2. 氧化倾向分析 (HOMO Module)**
+
+**调用模块**: `HOMO_01_ox_flowmap_v1` (联动 `HOMO_03_pi_system_v1`, `HOMO_05_substituent_mod_v1`)
+
+**分析**:
+1.  **潜在 HOMO 贡献者**:
+    - **苯环 π 系统 (HOMO_03)**: 通常是富电子芳环 HOMO 的主要贡献者。
+    - **氯原子孤对 (n轨道)**: Cl 有 3 对孤对电子，但作为离去基团，其孤对电子能级较低且不活泼。
+    - **氟原子孤对**: F 的孤对电子能级极低，不贡献于高 HOMO。
+    - **烷基 C-H 键**: 普通烷基 C-H 的 σ 轨道 HOMO 很低。
+2.  **取代基调制 (HOMO_05)**: CF₃ 的强 -I 效应通过 σ 键传递，显著**降低**了苯环 π 系统的电子密度，从而**降低**了其 HOMO 能级。
+3.  **排序**: 经过调制后，分子的 HOMO 主要由**缺电子的苯环 π 轨道**贡献，其能级被 CF₃ 显著拉低。因此，整体分子的**氧化倾向较低**。
+
+**结论**:
+```yaml
+oxidation_tendency:
+  ox_sites_ranked:
+    - rank: 1
+      site: “苯环 π 系统”
+      homo_type: “pi”
+      reason: “尽管是主要的 π 系统，但被 CF₃ 的强 -I 效应显著降低 HOMO 能级，氧化敏感性中等偏低。”
+      confidence: “high”
+    - rank: 2
+      site: “苄位 C-H 键 (C4, C5)”
+      homo_type: “sigma_CH”
+      reason: “苄位活化效应存在，但同样受缺电子环境抑制。”
+      confidence: “medium”
+  dominant_site: “苯环 π 系统”
+  dominant_homo_type: “pi”
+  substituent_effects: “CF₃ 的强 -I 效应是主导调制因素，显著降低苯环 HOMO，使分子整体氧化倾向降低。”
+  confidence: “high”
+```
+
+---
+
+### **3. 还原倾向分析 (LUMO Module)**
+
+**调用模块**: `LUMO_01_red_flowmap_v1` (联动 `LUMO_03_sigma_antibond_v1`, `LUMO_02_pi_antibond_v1`, `LUMO_05_substituent_mod_v1`)
+
+**分析**:
+1.  **潜在 LUMO 贡献者**:
+    - **C-Cl 键的 σ* 反键轨道 (LUMO_03)**: 这是**最突出的还原敏感位点**。σ*(C-Cl) 能级较低，Cl⁻ 是优秀的离去基团，还原断裂驱动力强。
+    - **C-F 键的 σ* 反键轨道 (LUMO_03)**: σ*(C-F) 能级也较低，但 C-F 键更强，断裂需要更强还原条件。CF₃ 的强 -I 效应可能进一步稳定 σ*(C-F)，使其成为潜在竞争位点。
+    - **苯环 π* 反键轨道 (LUMO_02)**: 苯环 π* 通常能级较高。但在此分子中，由于 CF₃ 的强吸电子效应，苯环整体缺电子，其 π* 能级可能被**降低**，但仍可能高于 σ*(C-X)。
+2.  **取代基调制 (LUMO_05)**: CF₃ 的 -I 效应会**降低**与其直接相连的 σ*(C-F) 能级，同时也通过链传递，可能略微影响 σ*(C-Cl) 和苯环 π* 的能级。
+3.  **排序**: 综合考虑能级和离去基团质量，**C-Cl 键的 σ* 轨道拥有最低的 LUMO**，是分子最易被还原的位点。
+
+**结论**:
+```yaml
+reduction_tendency:
+  red_sites_ranked:
+    - rank: 1
+      site: “C5-Cl6 键 (σ*)”
+      lumo_type: “sigma_star”
+      reason: “σ*(C-Cl) 能级低，Cl⁻ 是优秀离去基团，还原断裂驱动力极强。”
+      confidence: “high”
+    - rank: 2
+      site: “C1-F2/F3 键 (σ*)”
+      lumo_type: “sigma_star”
+      reason: “σ*(C-F) 能级较低，CF₃ 的 -I 效应进一步稳定它。在强还原条件下可能竞争性断裂释放 F⁻。”
+      confidence: “medium”
+    - rank: 3
+      site: “苯环 π* 系统”
+      lumo_type: “pi_star”
+      reason: “受 CF₃ 吸电子影响，缺电子苯环的 π* 能级可能被降低，但仍高于 σ*(C-X)。”
+      confidence: “medium”
+  dominant_site: “C5-Cl6 键”
+  dominant_lumo_type: “sigma_star”
+  substituent_effects: “CF₃ 的 -I 效应稳定了 σ*(C-F)，并可能略微降低苯环 π* 能级，但未改变 C-Cl 为最易还原位点的排序。”
+  confidence: “high”
+```
+
+---
+
+### **4. 界面优先反应位点排序 (INTF Module)**
+
+**调用模块**: `INTF_01_firststrike_flowmap_v1` (联动 `INTF_02_cathode_ranking_v1`, `INTF_03_anode_ranking_v1`, `INTF_04_competition_resolve_v1`, `INTF_05_film_formation_hint_v1`)
+
+**分析**:
+1.  **正极界面 (氧化, INTF_02)**: 基于 HOMO 分析，苯环是主要氧化位点，但受 CF₃ 抑制，氧化倾向不高。正极相对稳定。
+2.  **负极界面 (还原, INTF_03)**: 基于 LUMO 分析，C-Cl 键是明确的优先还原位点。在低电位下（如锂金属或石墨首周），电子将优先注入 σ*(C-Cl)，导致 Cl⁻ 释放和碳自由基生成。
+3.  **竞争判定 (INTF_04)**: C-Cl 还原与 C-F 还原存在竞争，但 C-Cl 在能级和动力学上显著占优，是“明确胜出者”。
+4.  **成膜提示 (INTF_05)**: C-Cl 键还原释放 Cl⁻，可能与 Li⁺ 形成 LiCl，参与 SEI 无机层构建。但 Cl⁻ 的成膜质量通常不如 F⁻。若 C-F 也断裂，释放的 F⁻ 将形成更优质的 LiF。
+
+**结论**:
+```yaml
+interface_ranking:
+  cathode:
+    - rank: 1
+      site: “苯环 π 系统”
+      reason: “最高 HOMO 贡献者，但被 CF₃ 显著降级，氧化驱动弱。”
+      confidence: “medium”
+  anode:
+    - rank: 1
+      site: “C5-Cl6 键”
+      reason: “最低 LUMO (σ*)，优秀离去基团 (Cl⁻)，在负极界面优先发生单电子还原断裂。”
+      confidence: “high”
+    - rank: 2
+      site: “C1-F2/F3 键 (CF₃)”
+      reason: “次低 LUMO (σ*)，在强还原条件或 C-Cl 消耗后可能发生断裂释放 F⁻。”
+      confidence: “medium”
+  competition_notes: “C-Cl 还原在热力学和动力学上均显著优先于 C-F 还原，是明确的第一反应位点。”
+  film_hint: “负极还原主要释放 Cl⁻，可能形成 LiCl 参与 SEI。若 CF₃ 也断裂，F⁻ 将贡献更稳定的 LiF。该分子可能作为卤素释放型（尤其是 Cl）的 SEI 修饰剂或牺牲型添加剂。”
+  confidence: “high”
+```
+
+---
+
+### **5. 稳定性权衡校验 (TRADE Module)**
+
+**调用模块**: `TRADE_05_common_pitfalls_v1` (联动 `TRADE_01_ewg_not_always_v1`, `TRADE_04_interface_paradox_v1`)
+
+**分析**:
+1.  **针对“吸电子基=稳定”的校验 (TRADE_01)**:
+    - **结论未触犯陷阱**。我们的分析明确指出，CF₃ 的强 -I 效应虽然降低了苯环的 HOMO（使其更抗氧化），但同时也显著降低了 C-F 和 C-Cl 的 LUMO（使其更易还原）。我们并未做出“CF₃ 使分子全面稳定”的简化推断。
+2.  **针对“界面悖论”的校验 (TRADE_04)**:
+    - **结论符合添加剂逻辑**。该分子在负极高度不稳定（优先还原断裂 C-Cl），这种“不稳定”恰恰可能使其功能化。作为添加剂，它可以优先于主溶剂分解，释放 Cl⁻ (和潜在的 F⁻) 来修饰 SEI，属于“牺牲自己保护他人”的设计思路。
+
+**结论**:
+```yaml
+tradeoff_warnings:
+  triggered_pitfalls:
+    - pitfall_id: “TRADE_04”
+      warning: “该分子在负极界面的高还原敏感性（不稳定性）可能被设计用于功能化，例如作为卤素释放型 SEI 成膜添加剂。”
+      applies_to: “整体稳定性评估和界面排序结论”
+  confidence

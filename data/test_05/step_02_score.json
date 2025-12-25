@@ -1,0 +1,19 @@
+{
+  "node_name": "score",
+  "step": 2,
+  "timestamp": "2025-12-25T13:58:56.553942",
+  "state_before": {
+    "smiles": "CC(F)(F)CCc1ccccc1"
+  },
+  "state_after": {
+    "smiles": "CC(F)(F)CCc1ccccc1",
+    "gnn_score": 0.9231064319610596
+  },
+  "meta": {
+    "gnn_device": "cpu",
+    "gnn_ckpt": "/Users/ayang/agent/predict/young-gnn/final_model/jcesr_5l_seed0_best.pth"
+  },
+  "changes": {
+    "gnn_score": 0.9231064319610596
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "smiles": "CC(F)(F)CC(Cl)c1ccccc1",
+  "timestamp": "2025-12-25T13:38:08.550265",
+  "total_steps": 7,
+  "final_gnn_score": 0.7527332305908203,
+  "final_pos_conf": 0.7527332305908203,
+  "final_neg_conf": 0.2472667694091797,
+  "final_judgement": "{\"decision\": \"no\", \"rationale\": \"该分子在负极界面存在明确的C-Cl键优先还原断裂风险，释放Cl⁻可能引发不可控的SEI反应和电池性能衰减，尽管CF₃基团可能提供一定的氧化稳定性，但核心的C-Cl不稳定性使其不适合作为主电解液成分。\", \"final_confidence\": 0.65}",
+  "output_dir": "output/test_04",
+  "errors": {}
+}
