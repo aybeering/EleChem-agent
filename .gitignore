@@ -1,0 +1,9 @@
+.env
+chemagent/.env
+young-gnn/dataset/*
+young-gnn/final_model/*
+young-gnn/node_model/*
+young-gnn/runs/*
+young-gnn/node_model.pth
+young-gnn/__pycache__/*
+young-gnn/train.log
